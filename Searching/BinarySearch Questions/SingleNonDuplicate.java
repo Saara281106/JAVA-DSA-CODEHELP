@@ -2,7 +2,7 @@ public class SingleNonDuplicate {
     public static void main(String[] args) {
         System.out.println();
 
-        int arr[] = { 10, 10, 20, 20, 30, 30, 40, 40, 50, 60, 60, 70, 70, 100, 100 };
+        int arr[] = { 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8 };
         // We have to find single element in the array as we can see its 50 but how will
         // computer know this ?
         int ans = singleNonDuplicate(arr);
@@ -13,7 +13,13 @@ public class SingleNonDuplicate {
     }
 
     static int singleNonDuplicate(int[] arr) {
-        //To handle edge cases 
+
+        int s = 0;
+        int e = arr.length - 1;
+        if (s == e) {
+            return arr[s];
+        }
+        // To handle edge cases
         if (arr[0] != arr[1]) {
             return arr[0];
         }
@@ -21,8 +27,6 @@ public class SingleNonDuplicate {
             return arr[(arr.length) - 1];
         }
 
-        int s = 0;
-        int e = arr.length - 1;
         while (s <= e) {
             int mid = (e - s) / 2 + s;
             if (arr[mid] != arr[mid - 1] && arr[mid] != arr[mid + 1]) {
