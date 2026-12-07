@@ -1,5 +1,32 @@
 public class SingleNonDuplicate {
-    public static void main(String[] args){
-        System.out.println("Hello, World Im back after exams!!!!");
+    public static void main(String[] args) {
+        System.out.println();
+
+        int arr[] = { 10, 10, 20, 20, 30, 30, 40, 40, 50, 60, 60 };
+        // We have to find single element in the array as we can see its 50 but how will
+        // computer know this ?
+        int ans = singleNonDuplicate(arr);
+        System.out.println("The single non repeated element is: " + ans);
+
+        System.out.println();
+        System.out.println();
+    }
+
+    static int singleNonDuplicate(int[] arr) {
+        int s = 0;
+        int e = arr.length - 1;
+        while(s<=e){
+            int mid = (e-s)/2 + s;
+            if(arr[mid] != arr[mid-1] && arr[mid] != arr[mid+1]){
+                return arr[mid];
+            }
+            if((arr[mid] == arr[mid - 1] && mid%2 != 0) || (arr[mid] == arr[mid + 1] && mid%2 == 0)){
+                s = mid + 1;
+            }
+            else if((arr[mid] == arr[mid - 1] && mid%2 == 0) || (arr[mid] == arr[mid + 1] && mid%2 != 0)){
+                e = mid - 1;
+            }
+        }
+        return -1;
     }
 }
