@@ -26,7 +26,7 @@ public class Search2DLevel2 {
 
         int row = 0;
         int col = totalCol - 1;
-        while(row<=(totalRow - 1) && col>=0){
+        while(row<(totalRow - 1) && col>=0){
             if(arr[row][col] == target){
                 int answer[] = {row,col};
                 return answer;
