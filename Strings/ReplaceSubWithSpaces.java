@@ -2,10 +2,10 @@ public class ReplaceSubWithSpaces {
     public static void main(String[] args){
         System.out.println();
 
-        String str = "LIELIEILIEAMLIECOOLLIESaaraLIELIELIExyz";
+        String str = "LIELIEILIEAMLIECOOLLIESaaraLIExyz";
         String sub = "LIE";
 
-        System.out.println("The code word is: " + codeWord(str, sub));
+        System.out.println("The code word is: " + secretMessage(str, sub));
 
         System.out.println();
         System.out.println();
@@ -27,9 +27,9 @@ public class ReplaceSubWithSpaces {
 
         int i=0;
         while(i<n){
-            if(str.substring(i,i+m) == sub && i+m<=n){
+            if((str.charAt(i) == sub.charAt(0)) && (i+m<=n) && (str.substring(i,i+m).equals(sub)) ){
                 ans.append(' ');
-                i = m;
+                i += m;
             } else{
                 ans.append(str.charAt(i));
                 i++;
