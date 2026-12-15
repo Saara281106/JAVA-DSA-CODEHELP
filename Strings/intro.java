@@ -24,12 +24,12 @@ public class intro {
 
         System.out.println("------------------");
         // Question 2
-        char ch[] = str.toCharArray();
-        int count = 0;
-        for (char i : ch) {
-            count++;
-        }
-        System.out.println("Length of String is: " + count);
+        // char ch[] = str.toCharArray();
+        // int count = 0;
+        // for (char i : ch) {
+        //     count++;
+        // }
+        // System.out.println("Length of String is: " + count);
 
         System.out.println("------------------");
         // Question 3
