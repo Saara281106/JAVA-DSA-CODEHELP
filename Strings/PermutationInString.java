@@ -2,9 +2,9 @@ public class PermutationInString {
     public static void main(String[] args) {
         System.out.println();
 
-        String s1 = "abcd";
+        String s1 = "ab";
         String s2 = "eidbaooo";
-        boolean isPermutation = permutationOfStr(s1, s2);
+        boolean isPermutation = permutationOfStrUsingSW(s1, s2);
 
         System.out.println(isPermutation);
 
@@ -46,38 +46,65 @@ public class PermutationInString {
         return false;
     }
 
-    // static boolean permutationOfStrUsingSW(String s1, String s2) {
+    static boolean permutationOfStrUsingSW(String s1, String s2) {
 
-    //     //We have to reduce the time complexity in order to get an optimized solution. 
-    //     int n = s1.length();
-    //     int m = s2.length();
+        // We have to reduce the time complexity in order to get an optimized solution.
+        int n = s1.length();
+        int m = s2.length();
 
-    //     if (n > m) {
-    //         return false;
-    //     }
+        if (n > m) {
+            return false;
+        }
 
-    //     // frequency array for s1.
-    //     int[] freqS1 = new int[26];
-    //     for (int i = 0; i < n; i++) {
-    //         char currChar = s1.charAt(i);
-    //         freqS1[currChar - 'a']++;
-    //     }
+        // frequency array for s1.
+        int[] freqS1 = new int[26];
+        for (int i = 0; i < n; i++) {
+            char currChar = s1.charAt(i);
+            freqS1[currChar - 'a']++;
+        }
 
-    //     // Window length will be n
-    //     int windowLength = n;
-    //     int i=0;
+        // Window length will be n
+        int windowLength = n;
+        int i = 0;
 
-    //     //declare  
-    //     int freqWindow[] = new int[26];
+        // declare an array for frequency window.
+        int freqWindow[] = new int[26];
 
-    //     for(i=0 ; i<windowLength ; i++){
+        // starting with first window
+        for (i = 0; i < windowLength; i++) {
+            char currChar = s2.charAt(i);
+            freqWindow[currChar - 'a']++;
+        }
 
-    //     }
+        if (compareFreq(freqS1, freqWindow)) {
+            return true;
+        } else {
+            // agar first window ke lie true nahi aya toh continue the loop
+            // Humara i ab next new element pe hoga
+            // ab hume new element add krna hai aur purana element remove krna hai window se
+            // that means hume bss freq table li value delete and add krni hai
+            while (i < m) {
 
-    //     return false;
-    // }
+                // ab uss new char ki freuquency update krdo
+                char currChar = s2.charAt(i);
+                freqWindow[currChar - 'a']++;
 
+                // old char ki freuqncy minus krdo.
+                int oldCharIndex = i - windowLength;
+                char oldChar = s2.charAt(oldCharIndex);
+                freqWindow[oldChar - 'a']--;
 
+                // ab compare krlo new frequencies ko
+                if (compareFreq(freqS1, freqWindow)) {
+                    return true;
+                }
+
+                i++;
+            }
+        }
+
+        return false;
+    }
 
     static boolean compareFreq(int arr1[], int arr2[]) {
 
